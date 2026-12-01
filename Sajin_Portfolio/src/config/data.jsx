@@ -9,6 +9,7 @@ import { FaNodeJs } from "react-icons/fa6";
 import { TbBrandVite } from "react-icons/tb";
 import { MdAttachEmail, MdOutlineWifiCalling3 } from "react-icons/md";
 import { AiFillWindows } from "react-icons/ai";
+import { GiHumanTarget } from "react-icons/gi";
 
 
 let searchQuery = "who is sajin cl";
@@ -62,6 +63,7 @@ export const CONTACT_DETAILS_DATA = [
   { label: 'MOBILE NO', href: '+91 8056 8258 14', icon: MdOutlineWifiCalling3 },
   { label: 'GITHUB', href: 'github.com/sajin-cl', icon: FaGithub },
   { label: 'LINKEDIN', href: 'linkedin.com/in/sajincl', icon: FaLinkedin },
+  { label: 'ABOUT ME', href: 'about.me/sajin.cl', icon: GiHumanTarget },
 ];
 
 
@@ -301,6 +303,13 @@ export const CERTIFICATIONS_DATA = [
     issuer: "First Success Technologies",
     description: "Completed a 2-day Online Digital Marketing Workshop conducted by Santhosh Kumar A, CEO of First Success Technologies.",
     image: "/Digital-marketting-certificate.webp",
+    credential: null,
+  },
+  {
+    name: "Importance of Linux - Webinar",
+    issuer: "Scope India",
+    description: "Participated in the 'Importance of Linux' webinar conducted by SCOPE INDIA on November 05, 2026. Gained insights into Linux fundamentals, its role in software development, and its importance in the IT industry.",
+    image: "/linux-webinar.webp",
     credential: null,
   },
 ];
