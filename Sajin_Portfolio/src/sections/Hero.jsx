@@ -1,28 +1,52 @@
-import { SOCIAL_LINKS, PROJECT_COUNT } from "@/config/data";
-import { SiReact, SiTailwindcss } from "react-icons/si";
-import { FaNodeJs } from "react-icons/fa6";
+import { SOCIAL_LINKS } from "@/config/data";
 import { motion } from "framer-motion";
-import Counter from "@/components/Counter";
 import Typewriter from "typewriter-effect";
 import toast from "react-hot-toast";
 import { GrDownload } from "react-icons/gr";
+import { useEffect, useState } from "react";
 
 
 const Hero = () => {
 
+  const [time, setTime] = useState(new Date());
+
+  useEffect(() => {
+
+    const interval = setInterval(() => {
+      setTime(new Date())
+    }, 1000);
+
+    return () => clearInterval(interval);
+
+  }, []);
+
   return (
     <section id="hero" className="min-h-screen flex items-center justify-center bg-stone-950 pt- overflow-hidden">
-      <div className="w-full mx-auto px-6 lg:px-10 flex flex-col lg:flex-row-reverse items-center justify-between gap-12">
+      <div className="w-full mx-auto px-6 lg:px-10 py-0 flex flex-col lg:flex-row-reverse items-center justify-between gap-12 ">
         {/* RIGHT SIDE: Animated Image & Floating Icons */}
         <div className="relative flex justify-center items-center w-full lg:w-1/2">
 
           {/* Background Glow */}
-          <div className="absolute w-72 h-72 md:w-96 md:h-96 bg-lime-400/10 rounded-full blur-[150px] animate-pulse"></div>
+          <div className="absolute w-72 h-72 md:w-96 md:h-96 bg-lime-700/10 rounded-full blur-[150px] animate-pulse"></div>
+
+
+          <span className="absolute font-digital text-gray-200 text-3xl top-20 right-10 md:right-25 lg:right-15 2xl:right-40 group-hover:text-lime-400">
+            {time.toLocaleTimeString('en-US', {
+              hour: 'numeric',
+              minute: '2-digit',
+              hour12: true,
+            }).replace(/\s?(AM|PM)/, '')}
+
+            <span className="ml-1 font-digital text-sm font-bold text-lime-400 group-hover:text-gray-200">
+              {time.getHours() >= 12 ? 'PM' : 'AM'}
+            </span>
+          </span>
 
           {/* Floating UI Icons */}
-          <SiReact
+          {/*
+            <SiReact
             title="Library"
-            className="absolute text-lime-400 size-12 top-5 sm:top-0 right-10 md:right-25 lg:right-15 2xl:right-40 animate-[bounce_3s_infinite] drop-shadow-[0_0_10px_#0aff47]"
+            className="absolute text-lime-400 size-10 top-5 sm:top-0 right-10 md:right-25 lg:right-15 2xl:right-40 animate-[bounce_3s_infinite] drop-shadow-[0_0_10px_#0aff47]"
           />
           <FaNodeJs
             title="Lan"
@@ -44,24 +68,19 @@ const Hero = () => {
             <div className="text-xs md:text-md mt-1 text-center" style={{ fontFamily: "Inter" }}>
               ProjectS
             </div>
-          </motion.div>
+          </motion.div> */}
 
           {/* Hero Profile Image */}
-          <div className="relative size-72 md:size-[500px] rounded-full overflow-hidden flex items-center justify-center">
+          <div className="relative size-72 md:size-[550px] overflow-hidden flex items-center justify-center md:mb-20 py-2">
             <motion.img
               initial={{ translateY: 0 }}
               animate={{ translateY: 15 }}
-              transition={{
-                repeat: Infinity,
-                repeatType: "mirror",
-                duration: 5,
-                ease: "easeInOut",
-              }}
-              src="https://res.cloudinary.com/dpc9p1npw/image/upload/f_auto,q_auto/sajin-cl-profile_qlpsx2.webp"
-              alt="Sajin CL Profile"
+              transition={{ duration: 5 }}
+              src="/mine.webp"
+              alt="Freelance web developer Sajin CL Image"
               size={400}
               fetchPriority="high"
-              className="w-full h-full scale-140 translate-y-7 object-contain"
+              className="w-full h-full scale-100  object-contain"
             />
           </div>
         </div>
@@ -110,14 +129,14 @@ const Hero = () => {
               options={{
                 strings: [
                   "BE,COMPUTER SCIENCE ENGINEER",
-                   "MERN STACK DEVELOPER INTERN – LOGIPROMPT TECHNO SOLUTIONS, TRIVANDRUM",
-                   "Junior Software Developer - Ordinal Technologies Solutions"
-                  ],
+                  "MERN STACK DEVELOPER INTERN – LOGIPROMPT TECHNO SOLUTIONS, TRIVANDRUM",
+                  "Junior Software Developer - Ordinal Technologies Solutions"
+                ],
                 autoStart: true,
                 loop: true,
                 delay: 60,
                 deleteSpeed: 60,
-                cursor:''
+                cursor: ''
               }}
             />
           </h2>
@@ -146,7 +165,7 @@ const Hero = () => {
             <motion.a
               style={{ clipPath: "polygon(20px 0,100% 0, 100% 0,100% 100%, 0% 100%,0 20px)" }}
               initial={{ opacity: 0, filter: "blur(15px)" }}
-              whileInView={{ opacity: 1, filter: "blur(0px)" }} 
+              whileInView={{ opacity: 1, filter: "blur(0px)" }}
               transition={{ duration: 1.2 }}
               whileHover={{ scale: 1.05, boxShadow: "0 0 25px rgba(132,255,101,0.6)" }}
               whileTap={{ scale: 0.95 }}
@@ -155,7 +174,7 @@ const Hero = () => {
               onClick={() => toast.success("CV Downloaded!")}
               className="whitespace-nowrap px-16 md:px-32 py-3 bg-lime-400 text-black font-mono font-bold hover:bg-lime-300 transition-all duration-300 shadow-lg shadow-lime-400/20 hover:scale-105 active:scale-95 tracking-wider"
             >
-              <span className="flex gap-3 items-center"> <GrDownload /> DOWNLOAD → CV</span>  
+              <span className="flex gap-3 items-center"> <GrDownload /> DOWNLOAD → CV</span>
             </motion.a>
           </div>
         </div>

@@ -12,6 +12,7 @@
   --font-bebas: "Bebas Neue", sans-serif;
   --font-space: "Space Grotesk", sans-serif;
   --font-mono: "JetBrains Mono", monospace;
+  --font-digital: "Digital-7 V7", monospace;
 }
 
 @layer base {
